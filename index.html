@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة الرياض ⇄ المدينة</title>
+<meta name="claude:search" content="صفحة جوال عربية لقائمة تحقق رحلة برية وتخييم مدتها 13 يوماً بين الرياض والمدينة المنورة. تضم مراحل المسار مع روابط الخرائط، وقائمة تجهيزات مصنفة بأسلوب MECE، ومهام التحضير حسب التوقيت، وأرقام الطوارئ. يضع المستخدم علامة صح على كل بند ويحفظ التقدم على جهازه. تشبه دفتر رحلة أو قائمة تعبئة الأمتعة.">
+<meta name="theme-color" content="#1d5a46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رحلتنا">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: دفتر ميداني عملي وهادئ لعائلة في رحلة برية
+   IDEA: تذكرة رحلة/دفتر تحميل الأمتعة يُشطب بنده بنداً
+   PICTURE: شريط المسار بمحطاته الست يمتلئ مع التقدم
+   COLOUR and TYPE: أخضر النخيل، رمل، ولون صخر العلا للتأكيد؛ Cairo للعناوين وTajawal للنص
+   LAYOUT: عمود واحد للجوال، شريط تبويب ثابت، بطاقات أقسام قابلة للطي */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe3,#15110d);--card:light-dark(#fffdf8,#201a14);--ink:light-dark(#261b12,#f3e9da);
+--mute:light-dark(#6d5a47,#bfae98);--line:light-dark(#e6d8c2,#3a3026);--soft:light-dark(#efe4d2,#2a221a);
+--palm:#1d5a46;--palm2:light-dark(#1d5a46,#58b391);--rock:light-dark(#b9502b,#e98a63);--done:light-dark(#e9f2ec,#1b2a22);
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,"SF Arabic","Geeza Pro","Noto Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(24px + var(--sab))}
+h1,h2,h3,.hd{font-family:Cairo,Tajawal,"SF Arabic",Tahoma,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rock);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+/* header */
+.top{background:var(--palm);color:#fff;padding-top:calc(18px + var(--sat));padding-bottom:18px;
+background-image:radial-gradient(120% 80% at 100% 0,#2b7a5f 0,transparent 60%),linear-gradient(180deg,#1d5a46,#174a39)}
+.tag{display:inline-block;font-size:13px;background:#ffffff1f;border-radius:99px;padding:3px 10px}
+.top h1{font-size:clamp(24px,6vw,34px);line-height:1.15;margin:8px 0 14px;text-wrap:balance}
+.ribbon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin:6px 0 16px}
+.ribbon:before{content:"";position:absolute;top:13px;inset-inline:8%;height:3px;background:#ffffff40;border-radius:3px}
+.stop{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:13px;text-align:center;background:none;border:0;color:#fff;padding:0;min-height:44px}
+.dot{width:28px;height:28px;border-radius:50%;background:#174a39;border:3px solid #ffffff80;display:grid;place-items:center;font-size:13px;font-weight:700}
+.stop.ok .dot{background:#f2c46b;border-color:#f2c46b;color:#3a2a10}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.m{background:#ffffff14;border-radius:14px;padding:10px 12px}
+.m b{display:block;font-family:Cairo,sans-serif;font-size:22px;line-height:1.1}
+.m span{font-size:13px;opacity:.85}
+.bar{height:6px;background:#ffffff30;border-radius:6px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:#f2c46b;border-radius:6px;transition:width .3s}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:var(--sat)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:8px}
+.tab{border:0;background:none;border-radius:12px;min-height:44px;font-weight:700;font-size:15px;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--palm);color:#fff}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.search{flex:1 1 220px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-size:16px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;min-height:38px;padding:0 12px;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 12px;font-size:14px;font-weight:700}
+.pill.on{background:var(--palm);border-color:var(--palm);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:38px;padding:0 12px;font-size:14px}
+.chip small{color:var(--mute)}
+.people{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px 6px;font-size:14px;font-weight:700}
+.people button{width:38px;height:38px;border-radius:9px;border:0;background:var(--soft);font-size:20px;font-weight:700}
+.note{font-size:14px;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0}
+/* sections */
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden}
+details.sec.full{border-color:var(--palm2)}
+summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px;cursor:pointer;min-height:60px}
+summary::-webkit-details-marker{display:none}
+.ico{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px;stroke:var(--palm2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+details.sec.full .ico{background:var(--palm)}details.sec.full .ico svg{stroke:#fff}
+.st{flex:1}.st h2{font-size:17px;line-height:1.3;margin:0}.st p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.cnt{font-weight:800;font-size:14px;background:var(--soft);border-radius:10px;padding:4px 9px;white-space:nowrap}
+details.sec.full .cnt{background:var(--palm);color:#fff}
+.list{border-top:1px solid var(--line);padding:6px 10px 10px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.ck{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;margin-top:-4px}
+.ck svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:3;opacity:0}
+.it.d .ck{background:var(--palm);border-color:var(--palm)}.it.d .ck svg{opacity:1}
+.bd{flex:1}
+.tt{font-weight:700;line-height:1.4;cursor:pointer}
+.it.d .tt{text-decoration:line-through;color:var(--mute)}
+.it.x{opacity:.45}.it.x .tt{text-decoration:line-through}
+.nt{font-size:14px;color:var(--mute);margin-top:2px}
+.ess{display:inline-block;font-size:12px;font-weight:700;color:var(--rock);border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-inline-start:6px;vertical-align:2px}
+.typ{display:inline-block;font-size:12px;font-weight:700;color:var(--palm2);background:var(--soft);border-radius:6px;padding:1px 6px;margin-bottom:3px}
+.qty{display:inline-block;font-size:13px;font-weight:700;background:light-dark(#fbe9d9,#3a2618);color:var(--rock);border-radius:8px;padding:2px 8px;margin-top:5px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk a{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 11px;border-radius:10px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;border:1px solid var(--line)}
+.lk a:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rock)}
+.sk{flex:none;border:0;background:none;color:var(--mute);font-size:13px;min-height:44px;padding:0 4px;text-decoration:underline}
+.add{display:flex;gap:6px;padding:8px 4px 2px}
+.add input{flex:1;min-height:44px;border:1px dashed var(--line);background:var(--bg);border-radius:12px;padding:0 12px;font-size:16px}
+.add button{min-height:44px;border:0;border-radius:12px;background:var(--palm);color:#fff;font-weight:700;padding:0 14px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+/* info */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card h2{font-size:18px;margin:0 0 8px}
+.card ul{margin:0;padding-inline-start:20px}.card li{margin:5px 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.num{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:14px;padding:10px 12px}
+.num b{display:block;font-family:Cairo,sans-serif;font-size:24px;color:var(--rock);direction:ltr;text-align:right;white-space:nowrap}
+.num span{font-size:14px}
+/* modal & toast */
+.mod{position:fixed;inset:0;z-index:50;background:#0008;display:none;align-items:center;justify-content:center;padding:16px}
+.mod.on{display:flex}
+.box{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:18px;max-height:85vh;overflow:auto}
+.box h3{margin:0 0 6px;font-size:18px}
+.box textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;font-size:16px;direction:rtl}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700}
+.btn.pri{background:var(--palm);color:#fff;border-color:var(--palm)}.btn.red{background:#b3261e;color:#fff;border-color:#b3261e}
+.toast{position:fixed;bottom:calc(18px + var(--sab));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.toast.on{opacity:1}
+/* trip panel */
+#trip{margin-top:-10px;position:relative;z-index:1}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 20px #0001}
+.trip.on{border-color:var(--palm2)}
+.tr1{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tr1 .hd{font-size:18px}
+.big{padding:0 20px;font-size:16px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tb .btn{padding:0 12px;flex:1 1 auto}
+select.btn{font-size:16px;padding:0 10px;appearance:auto}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--palm2)}
+.live:before{content:"";width:9px;height:9px;border-radius:50%;background:#2fbf71;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+.here2{margin-top:4px}
+.warn{display:block;width:100%;text-align:start;margin-top:10px;min-height:44px;border:0;border-radius:12px;background:light-dark(#fdecd9,#3a2618);color:var(--rock);font-weight:700;padding:8px 12px}
+.mlist{max-height:50vh;overflow:auto;font-size:15px}.mlist ul{margin:4px 0 10px;padding-inline-start:20px}
+.stop.now .dot{box-shadow:0 0 0 4px #f2c46b88;background:#fff;color:#1d5a46;border-color:#fff;animation:pl 2s infinite}
+.hereb{display:inline-block;font-size:12px;font-weight:800;background:var(--rock);color:#fff;border-radius:6px;padding:1px 7px;margin-inline-start:6px;vertical-align:3px}
+.top{padding-bottom:28px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:420px){.stop{font-size:12px}.m b{font-size:19px}.tab{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="tag">نيسان إكس تريل 2023 دفع رباعي • حد القيادة المتواصلة 3 ساعات</span>
+    <h1>رحلة البر والتخييم: الرياض ⇄ المدينة المنورة في 13 يوماً</h1>
+    <div class="ribbon" id="ribbon"></div>
+    <div class="meters" id="meters"></div>
+  </div>
+</header>
+<section class="wrap" id="trip"></section>
+<nav class="tabs" role="tablist">
+  <div class="wrap">
+    <button class="tab" role="tab" data-v="route">المسار</button>
+    <button class="tab" role="tab" data-v="gear">التجهيزات</button>
+    <button class="tab" role="tab" data-v="tasks">المهام</button>
+    <button class="tab" role="tab" data-v="sos">الطوارئ</button>
+  </div>
+</nav>
+<main class="wrap" id="main"></main>
+
+<div class="mod" id="mod"><div class="box" id="box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// ===== بيانات المسار (من الصفحة الأصلية) =====
+const routeData = [
+            {
+                id: 'phase1',
+                shortTitle: '1. القصيم',
+                title: 'المرحلة 1: الرياض ← القصيم (اليومان 1 – 2)',
+                subtitle: 'إجمالي المسافة: ~392 كم | مقسمة إلى فترتين مريحتين',
+                icon: 'fa-campground',
+                items: [
+                    {
+                        id: 'p1_1',
+                        type: 'drive',
+                        title: 'القيادة (1): الانطلاق من الرياض ← المجمعة',
+                        desc: 'المسافة: 190 كم • المدة: ساعة و55 دقيقة (انطلق صباحاً)',
+                        links: [
+                            { name: 'الرياض (نقطة البداية)', url: 'https://www.google.com/maps/search/?api=1&query=Riyadh+Saudi+Arabia' },
+                            { name: 'المجمعة', url: 'https://www.google.com/maps/search/?api=1&query=Al+Majmaah+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p1_2',
+                        type: 'fuel',
+                        title: 'محطة الوقود والاستراحة: طريق القصيم / المجمعة',
+                        desc: 'توقف للقهوة وتعبئة الوقود قبل إكمال المسار للقصيم',
+                        links: [
+                            { name: 'ساسكو طريق الرياض القصيم', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+Riyadh+Qassim+Highway' },
+                            { name: 'محطة وقود ساسكو المجمعة', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+Al+Majmaah' }
+                        ]
+                    },
+                    {
+                        id: 'p1_3',
+                        type: 'drive',
+                        title: 'القيادة (2): المجمعة ← منطقة القصيم',
+                        desc: 'المسافة: 203 كم • المدة: ساعة و51 دقيقة',
+                        links: [
+                            { name: 'منطقة القصيم', url: 'https://www.google.com/maps/search/?api=1&query=Al+Qassim+Province+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p1_4',
+                        type: 'camp',
+                        title: 'التخييم والمبيت في القصيم (بريدة)',
+                        desc: 'اختيار المخيم المناسب للراحة وترتيب العفش والمؤن لليوم الأول',
+                        links: [
+                            { name: 'مخيم ريفا (بريدة)', url: 'https://www.google.com/maps/search/?api=1&query=مخيم+ريفا+بريدة' },
+                            { name: 'مخيم ليالي (بريدة)', url: 'https://www.google.com/maps/search/?api=1&query=مخيم+ليالي+بريدة' }
+                        ]
+                    },
+                    {
+                        id: 'p1_5',
+                        type: 'visit',
+                        title: 'اليوم 2: منتجع قاردن تلنتس وجولدن هيلز',
+                        desc: 'محمية طيور ومزرعة مصغرة وجلسات خارجية ومقاهي عائلية في بريدة',
+                        links: [
+                            { name: 'منتجع قاردن تلنتس', url: 'https://www.google.com/maps/search/?api=1&query=منتجع+قاردن+تلنتس+بريدة' },
+                            { name: 'جولدن هيلز', url: 'https://www.google.com/maps/search/?api=1&query=جولدن+هيلز+بريدة' }
+                        ]
+                    },
+                    {
+                        id: 'p1_6',
+                        type: 'visit',
+                        title: 'اليوم 2: حدائق بريدة ومتحف بريدة',
+                        desc: 'المتحف مفتوح صباحاً من 8 ص حتى 2 م (ما عدا الجمعة والسبت)',
+                        links: [
+                            { name: 'حديقة الملك خالد', url: 'https://www.google.com/maps/search/?api=1&query=حديقة+الملك+خالد+بريدة' },
+                            { name: 'حديقة العقيلات', url: 'https://www.google.com/maps/search/?api=1&query=حديقة+العقيلات+بريدة' },
+                            { name: 'متحف بريدة', url: 'https://www.google.com/maps/search/?api=1&query=متحف+بريدة' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'phase2',
+                shortTitle: '2. حائل',
+                title: 'المرحلة 2: القصيم ← حائل (الأيام 3 – 4)',
+                subtitle: 'إجمالي المسافة: ~281 كم | قيادة مباشرة أقل من 3 ساعات',
+                icon: 'fa-mountain',
+                items: [
+                    {
+                        id: 'p2_1',
+                        type: 'fuel',
+                        title: 'تعبئة وقود كاملة قبل الخروج من بريدة',
+                        desc: 'التزود بالوقود والمؤن قبل الانطلاق نحو حائل',
+                        links: [
+                            { name: 'ساسكو طريق الأمير فيصل بن مشعل', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+King+Faisal+bin+Mishal+Buraydah' },
+                            { name: 'ساسكو الدائري الشرقي', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+Eastern+Ring+Road+Buraydah' }
+                        ]
+                    },
+                    {
+                        id: 'p2_2',
+                        type: 'drive',
+                        title: 'القيادة المباشرة: القصيم ← حائل',
+                        desc: 'المسافة: 281 كم • المدة: ساعتان و58 دقيقة',
+                        links: [
+                            { name: 'حائل', url: 'https://www.google.com/maps/search/?api=1&query=Hail+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p2_3',
+                        type: 'camp',
+                        title: 'التخييم والمبيت في حائل (منطقة توارن)',
+                        desc: 'إقامة وتخييم وسط التضاريس الجبلية في حائل',
+                        links: [
+                            { name: 'مخيم ضلع توارن', url: 'https://www.google.com/maps/search/?api=1&query=مخيم+ضلع+توارن+حائل' },
+                            { name: 'مخيم أُنس', url: 'https://www.google.com/maps/search/?api=1&query=مخيم+أنس+حائل' }
+                        ]
+                    },
+                    {
+                        id: 'p2_4',
+                        type: 'visit',
+                        title: 'كشتات جبال أجا: متنزه مشار والمغواة وواجهة الجبل',
+                        desc: 'طرق ممهدة مناسبة للإكس تريل مع إطلالات جبلية وجلسات شتوية',
+                        links: [
+                            { name: 'متنزه مشار', url: 'https://www.google.com/maps/search/?api=1&query=متنزه+مشار+حائل' },
+                            { name: 'منتزه المغواة الترفيهي', url: 'https://www.google.com/maps/search/?api=1&query=منتزه+المغواة+الترفيهي+حائل' },
+                            { name: 'واجهة جبل حائل', url: 'https://www.google.com/maps/search/?api=1&query=واجهة+جبل+حائل' }
+                        ]
+                    },
+                    {
+                        id: 'p2_5',
+                        type: 'visit',
+                        title: 'منارة حائل الفضائية وسوق برزان التاريخي',
+                        desc: 'رصد النجوم مساءً (4 إلى 9 م عدا السبت) + جولة في سوق برزان والتمر',
+                        links: [
+                            { name: 'منارة حائل الفضائية', url: 'https://www.google.com/maps/search/?api=1&query=منارة+حائل+الفضائية' },
+                            { name: 'سوق برزان حائل', url: 'https://www.google.com/maps/search/?api=1&query=سوق+برزان+حائل' }
+                        ]
+                    },
+                    {
+                        id: 'p2_6',
+                        type: 'fuel',
+                        title: 'تعبئة وقود كاملة في حائل قبل التوجه غرباً',
+                        desc: 'مهم جداً قبل سلوك طريق الشملي - العلا',
+                        links: [
+                            { name: 'محطة ساسكو حائل', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+Hail' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'phase3',
+                shortTitle: '3. العلا',
+                title: 'المرحلة 3: حائل ← العلا (الأيام 5 – 7)',
+                subtitle: 'إجمالي المسافة: ~428 كم | مقسمة إلى فترتين مع تعبئة وقود إلزامية',
+                icon: 'fa-star-and-crescent',
+                items: [
+                    {
+                        id: 'p3_1',
+                        type: 'drive',
+                        title: 'القيادة (1): حائل ← الشملي',
+                        desc: 'المسافة: 180 كم • المدة: ساعتان و22 دقيقة',
+                        links: [
+                            { name: 'الشملي', url: 'https://www.google.com/maps/search/?api=1&query=Ash+Shamli+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p3_2',
+                        type: 'fuel',
+                        title: 'محطات الوقود والاستراحة: الغزالة والشملي',
+                        desc: 'توقف في الغزالة ثم عبئ بنزين فل في الشملي لأن الطريق التالي قليل الخدمات',
+                        links: [
+                            { name: 'محطة وقود الفيصل (الغزالة)', url: 'https://www.google.com/maps/search/?api=1&query=محطة+وقود+الفيصل+الغزالة' },
+                            { name: 'محطة وقود الهياف (الغزالة)', url: 'https://www.google.com/maps/search/?api=1&query=محطة+وقود+الهياف+الغزالة' }
+                        ]
+                    },
+                    {
+                        id: 'p3_3',
+                        type: 'drive',
+                        title: 'القيادة (2): الشملي ← العلا',
+                        desc: 'المسافة: 248 كم • المدة: قرابة 3 ساعات',
+                        links: [
+                            { name: 'العلا', url: 'https://www.google.com/maps/search/?api=1&query=AlUla+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p3_4',
+                        type: 'fuel',
+                        title: 'التزود بالوقود والمؤن في العلا',
+                        desc: 'التعبئة الكاملة وتجهيز المؤن قبل دخول المناطق البرية والغراميل',
+                        links: [
+                            { name: 'محطة الدريس العلا', url: 'https://www.google.com/maps/search/?api=1&query=Aldrees+AlUla' },
+                            { name: 'محطة العاديات للمحروقات', url: 'https://www.google.com/maps/search/?api=1&query=محطة+العاديات+للمحروقات+العلا' }
+                        ]
+                    },
+                    {
+                        id: 'p3_5',
+                        type: 'camp',
+                        title: 'التخييم الليلي ورصد النجوم في الغراميل',
+                        desc: 'تنبيه: الدخول نهاراً قبل الغروب والالتزام بالمسار الممهد (منطقة بدون خدمات)',
+                        links: [
+                            { name: 'جبال غراميل', url: 'https://www.google.com/maps/search/?api=1&query=جبال+غراميل+العلا' },
+                            { name: 'أرض الغراميل', url: 'https://www.google.com/maps/search/?api=1&query=أرض+الغراميل+العلا' }
+                        ]
+                    },
+                    {
+                        id: 'p3_6',
+                        type: 'visit',
+                        title: 'البلدة القديمة وطريق البخور والطنطورة وقلعة موسى بن نصير',
+                        desc: 'جولة تراثية في الأزقة الطينية والمقاهي وصعود القلعة للإطلالة البانورامية',
+                        links: [
+                            { name: 'البلدة القديمة', url: 'https://www.google.com/maps/search/?api=1&query=البلدة+القديمة+العلا' },
+                            { name: 'طريق البخور', url: 'https://www.google.com/maps/search/?api=1&query=طريق+البخور+العلا' },
+                            { name: 'الطنطورة', url: 'https://www.google.com/maps/search/?api=1&query=الطنطورة+العلا' },
+                            { name: 'قلعة موسى بن نصير', url: 'https://www.google.com/maps/search/?api=1&query=قلعة+موسى+بن+نصير+العلا' }
+                        ]
+                    },
+                    {
+                        id: 'p3_7',
+                        type: 'visit',
+                        title: 'جبل عِكمة ومراكز المغامرات في العلا',
+                        desc: 'مكتبة النقوش المفتوحة (تتطلب حجزاً مسبقاً) وأنشطة السفاري والمغامرات',
+                        links: [
+                            { name: 'جبل عِكمة', url: 'https://www.google.com/maps/search/?api=1&query=جبل+عكمة+العلا' },
+                            { name: 'مركز بانجيا العلا', url: 'https://www.google.com/maps/search/?api=1&query=مركز+بانجيا+العلا' },
+                            { name: 'مركز مغامرة العلا', url: 'https://www.google.com/maps/search/?api=1&query=مركز+مغامرة+العلا' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'phase4',
+                shortTitle: '4. أملج',
+                title: 'المرحلة 4: العلا ← أملج (الأيام 8 – 9)',
+                subtitle: 'إجمالي المسافة: ~320 كم | الانتقال من الجبال إلى ساحل البحر الأحمر',
+                icon: 'fa-umbrella-beach',
+                items: [
+                    {
+                        id: 'p4_1',
+                        type: 'drive',
+                        title: 'القيادة (1): العلا ← العيص (بعد تعبئة الوقود في العلا)',
+                        desc: 'المسافة: 210 كم • المدة: ساعتان و54 دقيقة عبر الطريق الجبلي/الصحراوي',
+                        links: [
+                            { name: 'محافظة العيص', url: 'https://www.google.com/maps/search/?api=1&query=Al+Ais+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p4_2',
+                        type: 'drive',
+                        title: 'القيادة (2): استراحة العيص ← أملج',
+                        desc: 'المسافة: 99 كم • المدة: ساعة و16 دقيقة (تزود بالوقود في العيص)',
+                        links: [
+                            { name: 'أملج', url: 'https://www.google.com/maps/search/?api=1&query=Umluj+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p4_3',
+                        type: 'visit',
+                        title: 'شاطئ الدقم أملج',
+                        desc: 'نخيل ورمال بيضاء وجلسات وممشى (تجنب الدخول بالسيارة في الرمال الناعمة)',
+                        links: [
+                            { name: 'شاطئ الدقم أملج', url: 'https://www.google.com/maps/search/?api=1&query=شاطئ+الدقم+أملج' }
+                        ]
+                    },
+                    {
+                        id: 'p4_4',
+                        type: 'visit',
+                        title: 'شواطئ أملج والكورنيش وقصر الإمارة القديم',
+                        desc: 'تمشية بحرية، رحلات قوارب للجزر القريبة، وزيارة حي البلد التاريخي',
+                        links: [
+                            { name: 'شاطئ أملج', url: 'https://www.google.com/maps/search/?api=1&query=شاطئ+املج' },
+                            { name: 'كورنيش أملج', url: 'https://www.google.com/maps/search/?api=1&query=كورنيش+املج' },
+                            { name: 'شاطئ الساحل الجنوبي أملج', url: 'https://www.google.com/maps/search/?api=1&query=شاطئ+الساحل+الجنوبي+املج' },
+                            { name: 'قصر الإمارة القديم بأملج', url: 'https://www.google.com/maps/search/?api=1&query=قصر+الإمارة+القديم+أملج' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'phase5',
+                shortTitle: '5. المدينة',
+                title: 'المرحلة 5: أملج ← المدينة المنورة (الأيام 10 – 11)',
+                subtitle: 'إجمالي المسافة: ~399 كم عبر ينبع | محطة الوصول الرئيسية والراحة',
+                icon: 'fa-mosque',
+                items: [
+                    {
+                        id: 'p5_1',
+                        type: 'fuel',
+                        title: 'تعبئة الوقود في أملج قبل التوجه جنوباً',
+                        desc: 'التزود بالبنزين والقهوة قبل الانطلاق بمحاذاة الساحل نحو ينبع',
+                        links: [
+                            { name: 'محطة الدريس أملج', url: 'https://www.google.com/maps/search/?api=1&query=Aldrees+Umluj' },
+                            { name: 'محطة الخليج أملج', url: 'https://www.google.com/maps/search/?api=1&query=محطة+الخليج+أملج' },
+                            { name: 'محطة 4U أملج', url: 'https://www.google.com/maps/search/?api=1&query=محطة+4U+أملج' }
+                        ]
+                    },
+                    {
+                        id: 'p5_2',
+                        type: 'drive',
+                        title: 'القيادة (1): أملج ← ينبع',
+                        desc: 'المسافة: 148 كم • المدة: ساعة و50 دقيقة بمحاذاة البحر الأحمر',
+                        links: [
+                            { name: 'ينبع', url: 'https://www.google.com/maps/search/?api=1&query=Yanbu+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p5_3',
+                        type: 'fuel',
+                        title: 'محطة الغداء والوقود في ينبع الصناعية',
+                        desc: 'استراحة غداء بحرية في الواجهة البحرية وتعبئة وقود من الدريس',
+                        links: [
+                            { name: 'منتزه الواجهة البحرية بينبع الصناعية', url: 'https://www.google.com/maps/search/?api=1&query=منتزه+الواجهة+البحرية+ينبع+الصناعية' },
+                            { name: 'محطة الدريس ينبع', url: 'https://www.google.com/maps/search/?api=1&query=Aldrees+Yanbu' }
+                        ]
+                    },
+                    {
+                        id: 'p5_4',
+                        type: 'drive',
+                        title: 'القيادة (2): ينبع ← المدينة المنورة',
+                        desc: 'المسافة: 251 كم • المدة: ساعتان و57 دقيقة',
+                        links: [
+                            { name: 'المدينة المنورة', url: 'https://www.google.com/maps/search/?api=1&query=Madinah+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p5_5',
+                        type: 'visit',
+                        title: 'زيارة المسجد النبوي الشريف والروضة الشريفة',
+                        desc: 'تذكر حجز موعد الروضة الشريفة مسبقاً عبر تطبيق نسك',
+                        links: [
+                            { name: 'المسجد النبوي الشريف', url: 'https://www.google.com/maps/search/?api=1&query=المسجد+النبوي+المدينة+المنورة' }
+                        ]
+                    },
+                    {
+                        id: 'p5_6',
+                        type: 'visit',
+                        title: 'معالم المدينة: مسجد قباء، قلعة قباء، أطم صرار، والحافلة السياحية',
+                        desc: 'المشي في جادة قباء أو استخدام الحافلة السياحية لزيارة 12 معلماً براحة تامة',
+                        links: [
+                            { name: 'مسجد قباء', url: 'https://www.google.com/maps/search/?api=1&query=مسجد+قباء+المدينة+المنورة' },
+                            { name: 'قلعة قباء', url: 'https://www.google.com/maps/search/?api=1&query=قلعة+قباء+المدينة+المنورة' },
+                            { name: 'أطم صرار', url: 'https://www.google.com/maps/search/?api=1&query=أطم+صرار+المدينة+المنورة' },
+                            { name: 'الحافلة السياحية في المدينة', url: 'https://www.google.com/maps/search/?api=1&query=الحافلة+السياحية+المدينة+المنورة' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'phase6',
+                shortTitle: '6. العودة',
+                title: 'المرحلة 6: رحلة العودة إلى الرياض (الأيام 12 – 13)',
+                subtitle: 'مقسمة على يومين مع مبيت في القصيم لضمان عدم تجاوز 3 ساعات قيادة',
+                icon: 'fa-house-chimney',
+                items: [
+                    {
+                        id: 'p6_1',
+                        type: 'fuel',
+                        title: 'اليوم 12: تعبئة وقود عند الخروج من المدينة المنورة',
+                        desc: 'بداية طريق القصيم السريع',
+                        links: [
+                            { name: 'محطة ساسكو طريق القصيم السريع', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+Madinah+Qassim+Highway' }
+                        ]
+                    },
+                    {
+                        id: 'p6_2',
+                        type: 'drive',
+                        title: 'اليوم 12 - قيادة (1): المدينة المنورة ← الحناكية',
+                        desc: 'المسافة: 110 كم • المدة: ساعة و15 دقيقة (استراحة سريعة)',
+                        links: [
+                            { name: 'الحناكية', url: 'https://www.google.com/maps/search/?api=1&query=Al+Hinakiyah+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p6_3',
+                        type: 'drive',
+                        title: 'اليوم 12 - قيادة (2): الحناكية ← عقلة الصقور',
+                        desc: 'المسافة: 220 كم • المدة: ساعتان و15 دقيقة',
+                        links: [
+                            { name: 'عقلة الصقور', url: 'https://www.google.com/maps/search/?api=1&query=Uqlat+As+Suqur+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p6_4',
+                        type: 'fuel',
+                        title: 'اليوم 12 - محطة الوقود والاستراحة: عقلة الصقور',
+                        desc: 'تزود بالوقود والقهوة قبل إكمال المرحلة الأخيرة للقصيم',
+                        links: [
+                            { name: 'محطة الدريس عقلة الصقور', url: 'https://www.google.com/maps/search/?api=1&query=Aldrees+Uqlat+As+Suqur' }
+                        ]
+                    },
+                    {
+                        id: 'p6_5',
+                        type: 'camp',
+                        title: 'اليوم 12 - قيادة (3): عقلة الصقور ← القصيم والمبيت',
+                        desc: 'المسافة: 165 كم • المدة: ساعة و46 دقيقة (وقود من ساسكو الخبراء ومبيت مريح)',
+                        links: [
+                            { name: 'محطة ساسكو الخبراء', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+Al+Khabra' },
+                            { name: 'منطقة القصيم', url: 'https://www.google.com/maps/search/?api=1&query=Al+Qassim+Province+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p6_6',
+                        type: 'drive',
+                        title: 'اليوم 13 - قيادة (1): القصيم ← المجمعة',
+                        desc: 'المسافة: 203 كم • المدة: ساعة و51 دقيقة',
+                        links: [
+                            { name: 'المجمعة', url: 'https://www.google.com/maps/search/?api=1&query=Al+Majmaah+Saudi+Arabia' }
+                        ]
+                    },
+                    {
+                        id: 'p6_7',
+                        type: 'fuel',
+                        title: 'اليوم 13 - محطة الوقود والاستراحة: ساسكو النخلة / المجمعة',
+                        desc: 'استراحة أخيرة وقهوة قبل الوصول للرياض',
+                        links: [
+                            { name: 'ساسكو النخلة للتسوق', url: 'https://www.google.com/maps/search/?api=1&query=SASCO+Al+Nakhlah' }
+                        ]
+                    },
+                    {
+                        id: 'p6_8',
+                        type: 'drive',
+                        title: 'اليوم 13 - قيادة (2): المجمعة ← الرياض (الوصول بالسلامة)',
+                        desc: 'المسافة: 190 كم • المدة: ساعة و55 دقيقة — الحمد لله على السلامة!',
+                        links: [
+                            { name: 'الرياض', url: 'https://www.google.com/maps/search/?api=1&query=Riyadh+Saudi+Arabia' }
+                        ]
+                    }
+                ]
+            },
+
+];
+
+// ===== أيقونات خطية بسيطة =====
+const I = {
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ car:'<path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M3 12h18"/>',
+ aid:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M12 10v7M8.5 13.5h7"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ tent:'<path d="M12 3 2 21h20zM12 3v18M8 21l4-7 4 7"/>',
+ fire:'<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
+ pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/>',
+ drop:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+ soap:'<rect x="4" y="9" width="16" height="11" rx="3"/><circle cx="9" cy="5" r="1.5"/><circle cx="14" cy="4" r="1"/>',
+ shirt:'<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z"/>',
+ pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ wrench:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/>',
+ week:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 14h2M11 14h2M15 14h2"/>',
+ bag:'<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ home:'<path d="M3 11 12 4l9 7M5 10v10h14V10"/>',
+ route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24">${I[k]||I.pin}</svg>`;
+const L = (name,url)=>({name,url});
+
+// ===== التجهيزات: ما تحمله معك (مصنف حسب الوظيفة) =====
+// قاعدة الفصل: البند الذي يحتاج إليه في محطة واحدة فقط يوضع في «مستلزمات خاصة بالمحطات».
+// q(p) يحسب كمية تقريبية حسب عدد المسافرين p.
+const gear = [
+ {id:'docs',ic:'doc',t:'الوثائق والمال',s:'الأوراق الرسمية ووسائل الدفع',items:[
+  {t:'الهوية الوطنية أو الإقامة لكل مسافر (الأصل)',e:1},
+  {t:'رخصة قيادة سارية لكل من سيقود',e:1,n:'تبديل السائق ضروري مع قاعدة الـ 3 ساعات'},
+  {t:'رخصة سير السيارة (الاستمارة) سارية',e:1},
+  {t:'وثيقة تأمين المركبة سارية وتغطي كل السائقين',e:1},
+  {t:'تفويض قيادة عبر أبشر إن كانت السيارة باسم شخص آخر'},
+  {t:'صور الوثائق محفوظة على الجوال + نسخة ورقية في السيارة'},
+  {t:'بطاقات بنكية (مدى/ائتمانية) والدفع بالجوال',e:1},
+  {t:'نقد كاش للمحطات النائية والبسطات',n:'افتراض: 500 – 1000 ريال موزعة بين شخصين'},
+  {t:'بطاقة التأمين الصحي لكل فرد'},
+  {t:'تأكيدات الحجوزات محفوظة كلقطات شاشة (تعمل بدون إنترنت)'}
+ ]},
+ {id:'car',ic:'car',t:'السيارة: الاسترداد والإصلاح',s:'ما يُخرجك من الرمل أو العطل',items:[
+  {t:'الإطار الاحتياطي بضغط سليم + الرافعة ومفتاح العجل الأصليان',e:1},
+  {t:'منفاخ هواء كهربائي 12 فولت',e:1},
+  {t:'مقياس ضغط إطارات',e:1},
+  {t:'طقم رقع إطارات سريع (تيوبلس)',e:1},
+  {t:'ألواح غرز (ترافل) للرمل',e:1,n:'أهم أداة للخروج من التغريز في الرمل الناعم'},
+  {t:'مجرفة قابلة للطي',e:1},
+  {t:'حبل سحب مرن مع شكلين (أقفال) معتمدة',e:1,n:'اربطه بعين السحب الملولبة الموجودة في عدة السيارة، لا بالمساعدات أو الجسور'},
+  {t:'لوح قاعدة للرافعة على الرمل أو التربة الناعمة'},
+  {t:'كيابل اشتراك بطارية أو جهاز تشغيل محمول (Jump Starter)',e:1},
+  {t:'عدة أدوات أساسية: مفكات، زرادية، مفاتيح، شريط لاصق قوي، أربطة بلاستيك'},
+  {t:'زيت محرك 1 لتر مطابق لدليل السيارة + سائل تبريد'},
+  {t:'فيوزات احتياطية'},
+  {t:'قفازات عمل متينة'},
+  {t:'شبكة أو أحزمة لتثبيت الحمولة في الخلف'},
+  {t:'عاكس شمس للزجاج الأمامي'},
+  {t:'جالون وقود احتياطي معتمد (اختياري)',n:'لا يوضع داخل المقصورة؛ قاعدة نصف الخزان تكفي غالباً'}
+ ]},
+ {id:'safety',ic:'aid',t:'السلامة والإسعافات',s:'معدات الطوارئ المشتركة للمجموعة',items:[
+  {t:'طفاية حريق مثبتة في السيارة',e:1},
+  {t:'مثلث عاكس + سترة عاكسة',e:1},
+  {t:'حقيبة إسعافات: ضمادات، شاش، لاصق، مطهر، مقص، ملقط، رباط ضاغط',e:1},
+  {t:'جل حروق + رباط مرن للالتواء + كريم للدغات'},
+  {t:'ميزان حرارة'},
+  {t:'بطانية طوارئ حرارية (فضية)'},
+  {t:'كشاف رأس لكل فرد + كشاف يدوي قوي',e:1,q:p=>`${p} كشافات رأس`},
+  {t:'بطاريات احتياطية للكشافات'},
+  {t:'صافرة لكل طفل'},
+  {t:'مياه طوارئ لا تُمس داخل السيارة',e:1,q:()=>'10 لتر'},
+  {t:'طعام طوارئ: تمر، مكسرات، ألواح طاقة'},
+  {t:'كشاف أشعة فوق بنفسجية لكشف العقارب ليلاً (اختياري)'}
+ ]},
+ {id:'power',ic:'bolt',t:'الملاحة والاتصال والطاقة',s:'الشحن والتغطية والتوجيه',items:[
+  {t:'حامل جوال للسيارة',e:1},
+  {t:'شاحن سيارة متعدد المنافذ + كيابل لكل الأجهزة (USB‑C / Lightning)',e:1},
+  {t:'باور بانك 20,000 مللي أمبير أو أكثر',e:1,q:p=>`${Math.ceil(p/2)} قطعة (واحدة لكل جوالين)`},
+  {t:'شريحتا جوال من شركتين مختلفتين لتغطية أفضل في الطرق البعيدة'},
+  {t:'جهازا لاسلكي (ووكي توكي) للتواصل خارج التغطية'},
+  {t:'محطة طاقة متنقلة أو محول 12 فولت (اختياري)',n:'مفيدة للثلاجة الكهربائية والإضاءة في التخييم البري'},
+  {t:'لوح شمسي قابل للطي (اختياري)'},
+  {t:'وصلة كهرباء تمديد للمخيمات المجهزة'}
+ ]},
+ {id:'shelter',ic:'tent',t:'المأوى والنوم',s:'الخيمة والفرش والدفء ليلاً',items:[
+  {t:'خيمة مقاومة للرياح بسعة مناسبة',e:1,q:p=>`تتسع لـ ${p} أشخاص على الأقل`},
+  {t:'أوتاد رملية طويلة + أوتاد حديد للأرض الصلبة + مطرقة',e:1},
+  {t:'حبال شد إضافية'},
+  {t:'غطاء أرضي تحت الخيمة'},
+  {t:'عوازل أرضية أو مراتب هوائية + منفاخها',e:1,q:p=>`${p} قطع`},
+  {t:'أكياس نوم شتوية لكل فرد',e:1,q:p=>`${p} أكياس`,n:'ليالي حائل والعلا قد تنخفض إلى قرابة الصفر في الشتاء'},
+  {t:'بطانيات إضافية'},
+  {t:'وسائد سفر',q:p=>`${p} وسائد`},
+  {t:'شراع أو مظلة للظل والندى'},
+  {t:'زولية أو سجادة للجلسة'}
+ ]},
+ {id:'campk',ic:'fire',t:'المخيم: الجلسة والإضاءة والنار',s:'تجهيز مكان الجلسة',items:[
+  {t:'كراسي رحلات قابلة للطي',e:1,q:p=>`${p} كراسي`},
+  {t:'طاولة رحلات قابلة للطي'},
+  {t:'إضاءة مخيم LED قابلة للشحن',e:1,q:()=>'2 – 3 قطع'},
+  {t:'حطب وفحم',e:1,n:'يُشترى من محلات الطريق؛ ممنوع الاحتطاب من الأشجار'},
+  {t:'منقل أو موقد حطب مرتفع عن الأرض'},
+  {t:'ولاعة + كبريت مقاوم للرياح + مشعل نار',e:1},
+  {t:'قفازات حرارية + ملقط فحم'},
+  {t:'دلو ماء أو رمل لإطفاء النار'},
+  {t:'أكياس نفايات ثقيلة',e:1},
+  {t:'حبل غسيل ومشابك'},
+  {t:'صناديق تخزين محكمة ومرقمة'},
+  {t:'فرشاة يد صغيرة لإزالة الرمل'}
+ ]},
+ {id:'kitchen',ic:'pot',t:'المطبخ وأدوات الطبخ',s:'الأدوات القابلة لإعادة الاستخدام',items:[
+  {t:'موقد غاز للتخييم + أسطوانة غاز احتياطية',e:1},
+  {t:'قدر + مقلاة + إبريق',e:1},
+  {t:'دلة + ترامس قهوة وشاي + فناجين وكاسات',e:1},
+  {t:'سكين حادة + لوح تقطيع + فتاحة علب',e:1},
+  {t:'أطباق وأكواب وملاعق',q:p=>`لـ ${p} أشخاص + احتياط`},
+  {t:'شبك شواء وأسياخ'},
+  {t:'كولر أو ثلاجة رحلات 12 فولت',e:1},
+  {t:'حاويات حفظ محكمة + أكياس سحاب'},
+  {t:'ورق ألمنيوم ونايلون تغليف'},
+  {t:'سائل غسيل + إسفنجة + طشت غسيل'},
+  {t:'مناديل مطبخ'},
+  {t:'ملح وفلفل وزيت وبهارات'}
+ ]},
+ {id:'food',ic:'drop',t:'الماء والمؤن',s:'ما يُستهلك ويُعاد شراؤه في الطريق',items:[
+  {t:'مياه شرب وطبخ',e:1,q:p=>`${p*4*3} لتر (4 لتر للشخص يومياً لـ 3 أيام اكتفاء)`},
+  {t:'مياه غسيل ووضوء في جراكن منفصلة',e:1,q:p=>`${p*3*2} لتر`},
+  {t:'ثلج للكولر يُجدد كل يومين'},
+  {t:'تمر ومكسرات ووجبات خفيفة للطريق',e:1},
+  {t:'فطور: خبز، جبن، بيض، عسل، معلبات فول'},
+  {t:'غداء وعشاء: لحم أو دجاج متبل مجمد، أرز، معكرونة'},
+  {t:'قهوة وهيل وشاي وسكر وحليب'},
+  {t:'معلبات تكفي ليلتين للتخييم البري في الغراميل',e:1,n:'منطقة بدون خدمات'},
+  {t:'فواكه وخضار تتحمل السفر'}
+ ]},
+ {id:'personal',ic:'soap',t:'النظافة والأدوية الشخصية',s:'لكل فرد على حدة',items:[
+  {t:'الأدوية المنتظمة لكل فرد + 3 أيام زيادة + الوصفة',e:1},
+  {t:'مسكن وخافض حرارة',e:1},
+  {t:'مضاد حساسية + دواء للمعدة والإسهال + أملاح تعويض'},
+  {t:'دواء لدوار الطريق (خاصة للأطفال)'},
+  {t:'قطرة عين مرطبة + مرطب شفاه وبشرة'},
+  {t:'واقي شمس + نظارات شمسية',e:1},
+  {t:'طارد حشرات'},
+  {t:'فرش أسنان ومعجون، صابون، شامبو'},
+  {t:'مناديل مبللة + معقم يدين + مناديل ورقية',e:1},
+  {t:'منشفة سريعة الجفاف لكل فرد',q:p=>`${p} مناشف`},
+  {t:'ورق حمام + مرحاض محمول للتخييم البري (اختياري)'},
+  {t:'مستلزمات نسائية'},
+  {t:'نظارات طبية أو عدسات احتياطية'}
+ ]},
+ {id:'clothes',ic:'shirt',t:'الملابس والأحذية',s:'للطقس الشتوي والقيادة',items:[
+  {t:'طبقة داخلية حرارية لكل فرد',e:1},
+  {t:'فروة أو جاكيت شتوي + سترة فليس',e:1},
+  {t:'شماغ أو وشاح للغبار والبرد'},
+  {t:'قبعة صوف + قفازات + جوارب سميكة',e:1},
+  {t:'قبعة شمس'},
+  {t:'ملابس يومية مريحة',q:()=>'6 – 7 أطقم لكل فرد مع غسيل في منتصف الرحلة'},
+  {t:'ملابس نوم دافئة'},
+  {t:'حذاء مشي مغلق',e:1},
+  {t:'نعال أو صندل للمخيم'},
+  {t:'ثوب أو عباءة لزيارة المسجد النبوي'},
+  {t:'كيس للملابس المتسخة'}
+ ]},
+ {id:'dest',ic:'pin',t:'مستلزمات خاصة بالمحطات',s:'ما تحتاجه في مكان واحد فقط',items:[
+  {t:'أملج: ملابس سباحة + مناشف شاطئ'},
+  {t:'أملج: نظارات غطس (سنوركل) + أحذية ماء للمرجان'},
+  {t:'أملج: مظلة شاطئ + حصيرة'},
+  {t:'أملج: كيس مقاوم للماء للجوال'},
+  {t:'العلا وحائل: منظار (دربيل) للنجوم والمناظر'},
+  {t:'العلا وحائل: حقيبة ظهر يومية + قوارير ماء لجولات المشي'},
+  {t:'المدينة: سجادة صلاة سفرية + كيس للأحذية'},
+  {t:'المدينة: مصحف أو كتيب أذكار'}
+ ]},
+ {id:'fun',ic:'star',t:'الترفيه والتصوير والأطفال',s:'الأمسيات والطريق',items:[
+  {t:'حامل ثلاثي للجوال للتصوير الليلي'},
+  {t:'كاميرا + بطاقات ذاكرة'},
+  {t:'ألعاب ورق وألعاب جماعية'},
+  {t:'كرة أو طائرة ورقية'},
+  {t:'سماعة بلوتوث'},
+  {t:'دفتر وأقلام'},
+  {t:'الأطفال: مقعد سيارة مناسب للعمر',n:'اضغط «لا يلزم» على بنود الأطفال إن لم يكن معك أطفال'},
+  {t:'الأطفال: جهاز لوحي محمل مسبقاً + سماعات'},
+  {t:'الأطفال: ملابس إضافية + حفاضات ومناديل إن لزم'}
+ ]}
+];
+
+// ===== المهام: ما تفعله (مصنف حسب التوقيت) =====
+const NUSUK='https://www.nusuk.sa', EXAL='https://www.experiencealula.com/en/places-to-go/jabal-ikmah';
+const tasks = [
+ {id:'t4w',ic:'cal',t:'قبل 3 – 4 أسابيع: القرارات والحجوزات',s:'الحجوزات تنفد بسرعة في الشتاء',items:[
+  {t:'تحديد تاريخ الرحلة وعدد المسافرين والميزانية',e:1,n:'لم تُحدد بعد'},
+  {t:'حجز جولة دادان وجبل عِكمة عبر Experience AlUla',e:1,n:'الزيارة بجولة مرشدة محجوزة مسبقاً',links:[L('Experience AlUla',EXAL)]},
+  {t:'حجز تصاريح الروضة الشريفة عبر تطبيق نسك لكل فرد',e:1,n:'الشروط وعدد مرات الزيارة تتغير؛ راجعها في التطبيق',links:[L('نسك',NUSUK)]},
+  {t:'حجز مخيم القصيم (ريفا أو ليالي) – ليلة 1'},
+  {t:'حجز مخيم حائل (توارن) – ليالي 3 و4'},
+  {t:'حجز إقامة العلا – ليالي 5 إلى 7'},
+  {t:'حجز إقامة أملج – ليالي 8 و9'},
+  {t:'حجز فندق المدينة قرب المسجد النبوي مع موقف سيارات – ليالي 10 و11',e:1},
+  {t:'حجز مبيت القصيم – ليلة 12'},
+  {t:'حجز رحلة قارب لجزر أملج (اختياري)'}
+ ]},
+ {id:'t2w',ic:'wrench',t:'قبل أسبوعين: السيارة والصحة',s:'ما يحتاج ورشة أو موعداً',items:[
+  {t:'صيانة دورية: زيت وفلاتر وفرامل وسوائل',e:1},
+  {t:'فحص الإطارات الأربعة والاحتياطي: عمق النقشة وتاريخ الصنع والتشققات',e:1},
+  {t:'فحص البطارية',e:1},
+  {t:'فحص المكيف والدفاية والمساحات والأنوار'},
+  {t:'تجربة وضع الدفع الرباعي (4WD Lock) في الإكس تريل'},
+  {t:'التحقق في أبشر من صلاحية الاستمارة والتأمين والفحص الدوري والرخص',e:1},
+  {t:'سداد المخالفات المرورية إن وجدت'},
+  {t:'مراجعة الطبيب لمن لديه مرض مزمن وصرف أدوية تكفي الرحلة'},
+  {t:'شراء الناقص من قائمة التجهيزات'}
+ ]},
+ {id:'t1w',ic:'week',t:'قبل أسبوع: التجربة والتنزيل',s:'جرّب كل شيء قبل أن تحتاجه في البر',items:[
+  {t:'نصب الخيمة وتجربة الموقد والمنفاخ والإضاءة في البيت',e:1},
+  {t:'تنزيل خرائط Google أوفلاين: القصيم، حائل، العلا، أملج، ينبع، المدينة',e:1},
+  {t:'تنزيل التطبيقات: نسك، أبشر، توكلنا، نجم، Experience AlUla، تطبيق الطقس'},
+  {t:'تنزيل أفلام وصوتيات للطريق والأطفال'},
+  {t:'خطة وجبات لكل يوم وقائمة تسوق'},
+  {t:'سحب النقد الكاش'},
+  {t:'مشاركة خط السير وأرقام التواصل مع شخص من العائلة',e:1},
+  {t:'توزيع الأدوار: السائقون، الملاح، الطبخ، الإسعافات'}
+ ]},
+ {id:'t1d',ic:'bag',t:'قبل يوم: التحميل والانطلاق',s:'آخر 24 ساعة',items:[
+  {t:'متابعة الطقس وتنبيهات الرياح والأمطار',e:1},
+  {t:'شحن كل الأجهزة والباور بانك والإضاءة',e:1},
+  {t:'تعبئة جراكن الماء وتجهيز الثلج والكولر',e:1},
+  {t:'تعبئة خزان الوقود بالكامل',e:1},
+  {t:'ضبط ضغط الإطارات حسب ملصق باب السائق مع مراعاة الحمولة',e:1},
+  {t:'تحميل السيارة: الثقيل في الأسفل، لا شيء سائب فوق الرؤوس، تثبيت الحمولة'},
+  {t:'البيت: فصل الأجهزة، إغلاق الغاز والماء، إغلاق النوافذ، إبلاغ جار'},
+  {t:'نوم مبكر للسائقين'}
+ ]},
+ {id:'tday',ic:'sun',t:'كل يوم أثناء الرحلة',s:'روتين يتكرر',items:[
+  {t:'فحص صباحي سريع: الإطارات، التسريبات، أضواء التحذير'},
+  {t:'قاعدة نصف الخزان: عبئ قبل أن ينزل المؤشر عن النصف',e:1},
+  {t:'لا قيادة متواصلة أكثر من 3 ساعات مع تبديل السائق',e:1},
+  {t:'الوصول لموقع التخييم قبل الغروب',e:1,n:'تجنب القيادة ليلاً في طرق الشمال بسبب الإبل السائبة'},
+  {t:'تجديد الماء والثلج والمؤن في كل مدينة'},
+  {t:'مشاركة الموقع المباشر مع العائلة ورسالة وصول'}
+ ]},
+ {id:'tleave',ic:'flag',t:'عند مغادرة كل موقع تخييم',s:'اترك المكان أنظف مما وجدته',items:[
+  {t:'إطفاء النار بالماء والتأكد من برودة الرماد',e:1},
+  {t:'جمع كل النفايات ونقلها لأقرب حاوية',e:1},
+  {t:'نفض الأحذية والملابس قبل لبسها (عقارب)'},
+  {t:'تجفيف الخيمة من الندى قبل طيها قدر الإمكان'},
+  {t:'جولة أخيرة للتأكد من عدم نسيان شيء'}
+ ]},
+ {id:'tback',ic:'home',t:'بعد العودة',s:'جهّز للرحلة القادمة',items:[
+  {t:'غسيل السيارة كاملة وأسفلها من الملح والرمل'},
+  {t:'فحص الإطارات وإعادة ضبط ضغطها'},
+  {t:'تنظيف الخيمة وأكياس النوم وتجفيفها قبل التخزين'},
+  {t:'تنظيف الكولر وجراكن الماء'},
+  {t:'إعادة تعبئة حقيبة الإسعافات'},
+  {t:'نسخ احتياطي للصور'},
+  {t:'تسجيل الملاحظات لما نقص أو زاد'}
+ ]}
+];
+
+// ===== تجهيز البيانات =====
+const TYPES={drive:'قيادة',fuel:'وقود واستراحة',camp:'تخييم ومبيت',visit:'معالم وأنشطة'};
+const RIC={phase1:'tent',phase2:'route',phase3:'star',phase4:'sun',phase5:'pin',phase6:'home'};
+const route = routeData.map(p=>({id:p.id,sh:p.shortTitle,ic:RIC[p.id]||'route',t:p.title,s:p.subtitle,
+  items:p.items.map(i=>({id:i.id,t:i.title,n:i.desc,typ:TYPES[i.type],links:i.links||[]}))}));
+[gear,tasks].forEach((g,gi)=>g.forEach(c=>c.items.forEach((it,i)=>it.id=(gi?'t-':'g-')+c.id+'-'+i)));
+const VIEWS={route:{name:'المسار',data:route},gear:{name:'التجهيزات',data:gear},tasks:{name:'المهام',data:tasks}};
+const STOPS=[['الرياض',null],['القصيم','phase1'],['حائل','phase2'],['العلا','phase3'],['أملج','phase4'],['المدينة','phase5'],['العودة','phase6']].slice(1);
+
+// ===== الحالة المحفوظة =====
+const KEY='sa_trip_v2';
+let S={s:{},c:{},p:4};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let view='route',q='',f='all',ess=false;const closed=new Set();
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const allItems=c=>c.items.concat((S.c[c.id]||[]));
+function stats(data){let t=0,d=0;data.forEach(c=>allItems(c).forEach(i=>{if(S.s[i.id]===2)return;t++;if(S.s[i.id]===1)d++}));return{t,d,pc:t?Math.round(d*100/t):0}}
+
+function header(){
+  $('ribbon').innerHTML=STOPS.map(([n,id],k)=>{const c=route.find(x=>x.id===id);const st=stats([c]);
+    return `<button class="stop ${st.t&&st.d===st.t?'ok':''} ${curPhase()===id?'now':''}" data-go="${id}"><span class="dot">${st.t&&st.d===st.t?'✓':k+1}</span>${n}</button>`}).join('');
+  $('meters').innerHTML=['route','gear','tasks'].map(v=>{const st=stats(VIEWS[v].data);
+    return `<div class="m"><span>${VIEWS[v].name}</span><b>${st.pc}%</b><span>${st.d} من ${st.t}</span><div class="bar"><i style="width:${st.pc}%"></i></div></div>`}).join('');
+}
+
+function itemHTML(it,custom){
+  const st=S.s[it.id]||0;
+  const qty=it.q?`<div class="qty">${esc(it.q(S.p))}</div>`:'';
+  const links=it.links&&it.links.length?`<div class="lk">${it.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('')}</div>`:'';
+  return `<div class="it ${st===1?'d':st===2?'x':''}" data-id="${it.id}">
+   <button class="ck" data-act="tog" aria-label="تحديد: ${esc(it.t)}" aria-pressed="${st===1}"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>
+   <div class="bd">${it.typ?`<span class="typ">${it.typ}</span><br>`:''}<span class="tt" data-act="tog">${esc(it.t)}</span>${it.e?'<span class="ess">أساسي</span>':''}
+   ${it.n?`<div class="nt">${esc(it.n)}</div>`:''}${qty}${links}</div>
+   ${custom?`<button class="sk" data-act="del">حذف</button>`:(view==='route'?'':`<button class="sk" data-act="skip">${st===2?'إرجاع':'لا يلزم'}</button>`)}
+  </div>`;
+}
+
+function match(it){
+  const st=S.s[it.id]||0;
+  if(f==='pending'&&st!==0)return false;
+  if(f==='done'&&st!==1)return false;
+  if(ess&&!it.e)return false;
+  if(q&&!(it.t+' '+(it.n||'')).includes(q))return false;
+  return true;
+}
+
+function listView(){
+  const V=VIEWS[view],data=V.data;
+  let h=`<div class="ctl"><input class="search" id="q" type="search" placeholder="ابحث في ${V.name}…" value="${esc(q)}" enterkeyhint="search">
+   <div class="seg">${[['all','الكل'],['pending','المتبقي'],['done','المكتمل']].map(([k,n])=>`<button data-f="${k}" class="${f===k?'on':''}">${n}</button>`).join('')}</div>
+   ${view!=='route'?`<button class="pill ${ess?'on':''}" id="ess">الأساسي فقط</button>`:''}
+   ${view==='gear'?`<div class="people" aria-label="عدد المسافرين"><button data-p="-1" aria-label="أقل">−</button><span>المسافرون: <b id="pn">${S.p}</b></span><button data-p="1" aria-label="أكثر">+</button></div>`:''}
+  </div>`;
+  if(view==='gear')h+=`<div class="note">مصنفة حسب الوظيفة: كل بند في فئة واحدة فقط. الكميات تُحسب حسب عدد المسافرين (افتراضياً 4، عدّله). ما لا يخصك اضغط عليه «لا يلزم» فيُستبعد من العدّ.</div>`;
+  if(view==='tasks')h+=`<div class="note">مرتبة حسب التوقيت من الحجز حتى ما بعد العودة. التواريخ غير محددة بعد، فابدأ العدّ التنازلي من يوم الانطلاق.</div>`;
+  h+=`<div id="secs">${secsHTML()}</div>`;
+  h+=`<div class="foot"><button class="btn" id="copy">نسخ المتبقي كنص</button><button class="btn" id="reset">إعادة ضبط ${V.name}</button></div>`;
+  return h;
+}
+function secsHTML(){
+  const V=VIEWS[view],data=V.data;let h='';
+  h+=`<div class="chips">${data.map(c=>{const st=stats([c]);return `<button class="chip" data-jump="${c.id}">${esc(c.sh||c.t.split(':')[0])} <small>${st.d}/${st.t}</small></button>`}).join('')}</div>`;
+  let any=false;
+  data.forEach(c=>{
+    const items=c.items.filter(match), cust=(S.c[c.id]||[]).filter(match);
+    if(!items.length&&!cust.length&&(f!=='all'||q||ess))return;
+    any=true;const st=stats([c]);const full=st.t&&st.d===st.t;
+    h+=`<details class="sec ${full?'full':''}" id="sec-${c.id}" ${closed.has(c.id)?'':'open'}>
+      <summary><span class="ico">${svg(full?'flag':c.ic)}</span><span class="st"><h2>${esc(c.t)}${view==='route'&&curPhase()===c.id?'<span class="hereb">أنت هنا</span>':''}</h2><p>${esc(c.s)}</p></span><span class="cnt">${st.d}/${st.t}</span></summary>
+      <div class="list">${items.map(i=>itemHTML(i)).join('')}${cust.map(i=>itemHTML(i,1)).join('')}
+      ${view!=='route'?`<form class="add" data-cat="${c.id}"><input placeholder="أضف بنداً خاصاً بك…" aria-label="بند جديد في ${esc(c.t)}" enterkeyhint="done"><button>إضافة</button></form>`:''}</div></details>`;
+  });
+  if(!any)h+=`<div class="empty">لا توجد بنود تطابق البحث أو الفلتر الحالي.</div>`;
+  return h;
+}
+
+function sosView(){
+  const nums=[['911','الطوارئ الموحد'],['997','الإسعاف (الهلال الأحمر)'],['998','الدفاع المدني'],['999','الشرطة'],['996','أمن الطرق'],['920000560','نجم للحوادث']];
+  return `<div class="card"><h2>أرقام الطوارئ في السعودية</h2><div class="nums">${nums.map(([n,l])=>`<a class="num" href="tel:${n}"><b>${n}</b><span>${l}</span></a>`).join('')}</div></div>
+  <div class="card"><h2>قواعد السلامة في هذه الرحلة</h2><ul>
+   <li><b>نصف الخزان:</b> لا تدع الوقود ينزل عن النصف، خاصة بين حائل والعلا والعيص.</li>
+   <li><b>3 ساعات كحد أقصى</b> للقيادة المتواصلة، وتبديل السائق.</li>
+   <li><b>الغراميل:</b> ادخل نهاراً قبل الغروب، التزم بالمسار الممهد، لا خدمات ولا تغطية مضمونة، وأبلغ أحداً بموقعك.</li>
+   <li><b>الرمل الناعم:</b> خفّف ضغط الإطارات عند الحاجة فقط، وأعد نفخها قبل العودة للإسفلت.</li>
+   <li><b>شاطئ الدقم في أملج:</b> لا تدخل بالسيارة إلى الرمال الناعمة.</li>
+   <li><b>التدفئة:</b> لا تُشعل منقلاً أو دفاية غاز داخل الخيمة أو السيارة المغلقة (خطر أول أكسيد الكربون).</li>
+   <li><b>الأودية:</b> لا تخيّم في بطون الأودية ولا تعبر مجرى سيل.</li>
+   <li><b>الليل:</b> تجنب القيادة ليلاً في الطرق البرية بسبب الإبل السائبة.</li>
+   <li><b>العقارب:</b> أحذية مغلقة ليلاً وانفضها قبل اللبس.</li></ul></div>
+  <div class="card"><h2>بيانات يملؤها المسافرون</h2><p class="nt">تُحفظ على هذا الجهاز فقط.</p>
+   <textarea id="info" style="width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;font-size:16px" placeholder="فصائل الدم، الحساسية، الأدوية، رقم شخص للتواصل في الرياض…">${esc(S.info||'')}</textarea></div>
+  <div class="card"><h2>الافتراضات (عدّلها حين تتضح)</h2><ul>
+   <li>الموسم شتاء (ديسمبر – فبراير)، لأن الخطة تذكر ليالي باردة في حائل والعلا.</li>
+   <li>عدد المسافرين 4 افتراضياً، والكميات تتغير من تبويب التجهيزات.</li>
+   <li>قد يكون معكم أطفال، فبنودهم مضافة ويمكن استبعادها بـ «لا يلزم».</li>
+   <li>مزيج من مخيمات منظمة وتخييم بري (الغراميل)، لذلك الماء والمؤن تكفي 48 – 72 ساعة دون خدمات.</li>
+   <li>التواريخ والميزانية غير محددة. شروط الحجوزات (نسك، جبل عِكمة) تتغير، فراجعها قبل السفر.</li></ul></div>
+  <div class="card"><h2>تثبيت الصفحة على الجوال</h2><ul>
+   <li><b>آيفون (Safari):</b> زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+   <li><b>سامسونج/أندرويد (Chrome):</b> القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».</li>
+   <li>علامات الصح تُحفظ في متصفح هذا الجهاز. لنقلها لجوال آخر استخدم الأزرار أدناه.</li>
+   <li><b>الموقع والتنبيهات:</b> تعمل في النسخة المستضافة على الإنترنت، ولا يسمح بها عارض Claude. في الآيفون تحتاج التنبيهات iOS 16.4 أو أحدث مع فتح الصفحة من الشاشة الرئيسية.</li>
+   <li>الصفحة لا تتتبعك وهي مغلقة: يتحدث موقعك وتصلك التنبيهات عند فتحها، ويصلك تذكير واحد يومياً أول ما تفتحها.</li></ul>
+   <div class="row2"><button class="btn" id="exp">نسخ رمز التقدم</button><button class="btn" id="imp">استعادة من رمز</button></div></div>`;
+}
+
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  $('trip').innerHTML=tripHTML();
+  $('main').innerHTML=view==='sos'?sosView():listView();
+  header();
+}
+function soft(){const y=scrollY;render();scrollTo(0,y)}
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+function modal(html){$('box').innerHTML=html;$('mod').classList.add('on')}
+function close(){$('mod').classList.remove('on')}
+$('mod').addEventListener('click',e=>{if(e.target.id==='mod'||e.target.dataset.close!==undefined)close()});
+
+function remainingText(){
+  const V=VIEWS[view];let out=`${V.name} – المتبقي:\n`;
+  V.data.forEach(c=>{const r=allItems(c).filter(i=>!S.s[i.id]);if(!r.length)return;out+=`\n${c.t}\n`+r.map(i=>`☐ ${i.t}${i.q?` (${i.q(S.p)})`:''}`).join('\n')+'\n'});
+  return out;
+}
+async function copyText(txt,msg){
+  try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){
+    modal(`<h3>انسخ النص</h3><p class="nt">حدد النص وانسخه يدوياً.</p><textarea readonly>${esc(txt)}</textarea><div class="row2"><button class="btn pri" data-close>تم</button></div>`);
+    const ta=document.querySelector('#box textarea');ta.focus();ta.select();
+  }
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-v],[data-act],[data-f],[data-p],[data-jump],[data-go],#ess,#copy,#reset,#exp,#imp,#doreset,#doimp');if(!t)return;
+  if(t.dataset.v){location.hash=t.dataset.v;return}
+  if(t.dataset.go){location.hash='route';setTimeout(()=>{const s=$('sec-'+t.dataset.go);if(s){s.open=true;closed.delete(t.dataset.go);s.scrollIntoView({behavior:'smooth'})}},60);return}
+  if(t.dataset.act){const row=t.closest('.it'),id=row.dataset.id;
+    if(t.dataset.act==='tog'){S.s[id]=S.s[id]===1?0:1;if(S.s[id]===1)toast('تم ✓')}
+    if(t.dataset.act==='skip'){S.s[id]=S.s[id]===2?0:2}
+    if(t.dataset.act==='del'){for(const k in S.c)S.c[k]=S.c[k].filter(i=>i.id!==id);delete S.s[id]}
+    if(!S.s[id])delete S.s[id];save();soft();return}
+  if(t.dataset.f){f=t.dataset.f;soft();return}
+  if(t.dataset.p){S.p=Math.min(7,Math.max(1,S.p+ +t.dataset.p));save();soft();return}
+  if(t.dataset.jump){const s=$('sec-'+t.dataset.jump);s.open=true;closed.delete(t.dataset.jump);s.scrollIntoView({behavior:'smooth'});return}
+  if(t.id==='ess'){ess=!ess;soft();return}
+  if(t.id==='copy'){copyText(remainingText(),'تم نسخ القائمة');return}
+  if(t.id==='reset'){modal(`<h3>إعادة ضبط ${VIEWS[view].name}؟</h3><p class="nt">ستُمسح علامات الصح و«لا يلزم» في هذا التبويب فقط. البنود التي أضفتها تبقى.</p><div class="row2"><button class="btn" data-close>إلغاء</button><button class="btn red" id="doreset">نعم، امسح</button></div>`);return}
+  if(t.id==='doreset'){VIEWS[view].data.forEach(c=>allItems(c).forEach(i=>delete S.s[i.id]));save();close();soft();toast('تمت إعادة الضبط');return}
+  if(t.id==='exp'){copyText(btoa(unescape(encodeURIComponent(JSON.stringify(S)))),'تم نسخ الرمز');return}
+  if(t.id==='imp'){modal(`<h3>استعادة التقدم</h3><p class="nt">الصق الرمز المنسوخ من الجهاز الآخر. سيستبدل ما على هذا الجهاز.</p><textarea id="impt" dir="ltr"></textarea><div class="row2"><button class="btn" data-close>إلغاء</button><button class="btn pri" id="doimp">استعادة</button></div>`);return}
+  if(t.id==='doimp'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('impt').value.trim()))));if(!o||typeof o.s!=='object')throw 0;S=Object.assign({s:{},c:{},p:4},o);save();close();render();toast('تمت الاستعادة')}catch(err){toast('الرمز غير صالح')}return}
+});
+document.addEventListener('submit',e=>{const fm=e.target.closest('.add');if(!fm)return;e.preventDefault();
+  const v=fm.querySelector('input').value.trim();if(!v)return;const c=fm.dataset.cat;
+  (S.c[c]=S.c[c]||[]).push({id:'c-'+Date.now(),t:v.slice(0,140)});save();soft();toast('أُضيف البند')});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value.trim();$('secs').innerHTML=secsHTML()}
+  if(e.target.id==='info'){S.info=e.target.value;save()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('sec')){const id=d.id.slice(4);d.open?closed.delete(id):closed.add(id)}},true);
+
+function route_(){const h=location.hash.slice(1);const nv=['route','gear','tasks','sos'].includes(h)?h:'route';if(nv!==view){view=nv;q='';f='all';ess=false}render()}
+
+// ===== الرحلة الجارية: البدء والإيقاف والموقع والتنبيهات =====
+const PLACES=[['الرياض',24.7136,46.6753,'phase1'],['المجمعة',25.9039,45.3456,'phase1'],['بريدة',26.3592,43.9818,'phase1'],['حائل',27.5114,41.69,'phase2'],['العلا',26.6085,37.9232,'phase3'],['أملج',25.0213,37.2685,'phase4'],['ينبع',24.089,38.0637,'phase5'],['المدينة المنورة',24.4672,39.6111,'phase5'],['الحناكية',24.86,40.52,'phase6'],['عقلة الصقور',25.84,42.17,'phase6']];
+const PRE=['t4w','t2w','t1w','t1d'];
+const phName=id=>{const p=route.find(x=>x.id===id);return p?p.sh:''};
+const midnight=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+function tripDay(){if(!S.trip||!S.trip.start)return 0;return Math.round((midnight(Date.now())-midnight(S.trip.start))/864e5)+1}
+function dayPhase(d){return d<=2?'phase1':d<=4?'phase2':d<=7?'phase3':d<=9?'phase4':d<=11?'phase5':'phase6'}
+function km(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function nearest(la,lo){return PLACES.map(p=>({n:p[0],ph:p[3],k:km(la,lo,p[1],p[2])})).sort((a,b)=>a.k-b.k)}
+function gpsPhase(){const g=S.trip&&S.trip.gps;if(!g||Date.now()-g.t>6*36e5)return null;const n=nearest(g.la,g.lo);let ph=n[0].ph;if(ph==='phase1'&&tripDay()>=12)ph='phase6';return ph}
+function curPhase(){if(!S.trip||!S.trip.on)return null;return S.trip.manual||gpsPhase()||dayPhase(tripDay())}
+function curSource(){if(S.trip.manual)return 'اخترتها يدوياً';if(gpsPhase())return 'من موقعك';return 'حسب يوم الرحلة'}
+function missing(){const out=[];
+  gear.forEach(c=>c.items.forEach(i=>{if(i.e&&!S.s[i.id])out.push({c:c.t,t:i.t})}));
+  tasks.filter(c=>PRE.includes(c.id)).forEach(c=>c.items.forEach(i=>{if(i.e&&!S.s[i.id])out.push({c:c.t.split(':')[0],t:i.t})}));
+  return out}
+let geoMsg='',watchId=null;
+const notifState=()=>!('Notification' in window)?'unsupported':Notification.permission;
+
+async function notify(title,body){
+  if(notifState()!=='granted')return false;
+  const o={body,dir:'rtl',lang:'ar',icon:'icon-192.png',badge:'icon-192.png',tag:'trip-'+title};
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,o);return true}}catch(e){}
+  try{new Notification(title,o);return true}catch(e){return false}
+}
+async function askNotif(){if(!('Notification' in window))return 'unsupported';try{return await Notification.requestPermission()}catch(e){return 'denied'}}
+
+function onPos(p){
+  const prev=curPhase();
+  S.trip.gps={la:p.coords.latitude,lo:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};
+  const n=nearest(S.trip.gps.la,S.trip.gps.lo);
+  geoMsg=n[0].k<40?`أنت قرب ${n[0].n} (${Math.round(n[0].k)} كم)`:`على الطريق بين ${n[0].n} و${n[1].n} (${Math.round(n[0].k)} كم عن ${n[0].n})`;
+  save();const now=curPhase();
+  if(now&&now!==S.trip.lastPh){S.trip.lastPh=now;save();
+    const c=route.find(x=>x.id===now),left=c.items.filter(i=>!S.s[i.id]).length;
+    if(prev&&prev!==now)notify('وصلت إلى '+phName(now),left?`باقي ${left} بنود في هذه المرحلة`:'كل بنود هذه المرحلة مكتملة')}
+  soft();
+}
+function onPosErr(e){
+  geoMsg=e&&e.code===1?'إذن الموقع مرفوض أو غير متاح هنا. اختر مرحلتك يدوياً أو افتح النسخة المستضافة.':'تعذّر تحديد الموقع الآن. حاول مرة أخرى في مكان مكشوف.';
+  soft();
+}
+function locate(watch){
+  if(!('geolocation' in navigator)){geoMsg='هذا المتصفح لا يدعم تحديد الموقع.';soft();return}
+  geoMsg='جارٍ تحديد موقعك…';soft();
+  const opt={enableHighAccuracy:false,timeout:20000,maximumAge:300000};
+  try{navigator.geolocation.getCurrentPosition(onPos,onPosErr,opt);
+    if(watch&&watchId===null)watchId=navigator.geolocation.watchPosition(onPos,()=>{},{enableHighAccuracy:false,maximumAge:600000})}catch(e){onPosErr({code:1})}
+}
+function stopWatch(){if(watchId!==null){try{navigator.geolocation.clearWatch(watchId)}catch(e){}watchId=null}}
+
+function permLine(){
+  const n=notifState();
+  const nt=n==='granted'?'التنبيهات: مفعّلة':n==='denied'?'التنبيهات: مرفوضة (فعّلها من إعدادات المتصفح)':n==='unsupported'?'التنبيهات: غير متاحة هنا':'التنبيهات: لم تُفعّل بعد';
+  return `<div class="nt">${nt}${geoMsg?' • '+esc(geoMsg):''}</div>`;
+}
+function tripHTML(){
+  const T=S.trip||{},m=missing();
+  if(!T.start){
+    return `<div class="trip"><div class="tr1"><div><b class="hd">لم تبدأ الرحلة بعد</b><div class="nt">${m.length?`ناقصك ${m.length} بنداً أساسياً من التجهيزات ومهام ما قبل السفر`:'كل البنود الأساسية جاهزة ✓'}</div></div>
+      <button class="btn pri big" data-trip="start">ابدأ الرحلة</button></div>${permLine()}</div>`}
+  if(!T.on){
+    return `<div class="trip"><div class="tr1"><div><b class="hd">الرحلة متوقفة</b><div class="nt">بدأت ${new Date(T.start).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long'})}${T.end?` وتوقفت ${new Date(T.end).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long'})}`:''}</div></div>
+      <div class="tb"><button class="btn pri" data-trip="resume">استئناف</button><button class="btn" data-trip="new">رحلة جديدة</button></div></div></div>`}
+  const d=tripDay(),ph=curPhase(),c=route.find(x=>x.id===ph),left=c.items.filter(i=>!S.s[i.id]).length;
+  return `<div class="trip on"><div class="tr1"><div><span class="live">الرحلة جارية</span> <b class="hd">اليوم ${d>13?d+' (بعد نهاية الخطة)':d+' من 13'}</b>
+     <div class="here2">أنت الآن في: <b>${esc(c.sh)}</b> <span class="nt">(${curSource()})</span>${left?` • باقي ${left} بنود`:' • مكتملة ✓'}</div></div>
+     <button class="btn" data-trip="stop">إيقاف</button></div>
+    ${m.length?`<button class="warn" data-trip="missing">⚠ ناقصك ${m.length} بنداً أساسياً لم تُعلَّم. اضغط لعرضها</button>`:''}
+    <div class="tb"><button class="btn" data-trip="loc">حدّد موقعي</button><button class="btn" data-trip="go">اذهب للمرحلة</button>
+     <select class="btn" data-trip="manual" aria-label="اختر مرحلتك يدوياً"><option value="">المرحلة: تلقائي</option>${route.map(r=>`<option value="${r.id}" ${T.manual===r.id?'selected':''}>${esc(r.sh)}</option>`).join('')}</select>
+     ${notifState()==='default'?'<button class="btn" data-trip="notif">فعّل التنبيهات</button>':''}</div>${permLine()}</div>`;
+}
+function missingModal(startAfter){
+  const m=missing();const groups={};m.forEach(x=>(groups[x.c]=groups[x.c]||[]).push(x.t));
+  modal(`<h3>${startAfter?'قبل الانطلاق: ':''}ناقصك ${m.length} بنداً أساسياً</h3><p class="nt">هذه البنود معلّمة «أساسي» ولم تضع عليها صح ولا «لا يلزم».</p>
+   <div class="mlist">${Object.keys(groups).map(g=>`<b>${esc(g)}</b><ul>${groups[g].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</div>
+   <div class="row2"><button class="btn" data-trip="review">راجع القائمة</button>${startAfter?'<button class="btn pri" data-trip="go-start">ابدأ على أي حال</button>':'<button class="btn pri" data-close>إغلاق</button>'}</div>`);
+}
+async function doStart(){
+  S.trip={on:1,start:Date.now(),end:null,manual:null};save();close();soft();toast('بدأت الرحلة، الله يحفظكم');
+  await askNotif();
+  const m=missing();
+  if(m.length)notify('ناقصك '+m.length+' بنداً أساسياً',m.slice(0,4).map(x=>x.t).join('، ')+(m.length>4?'…':''));
+  else notify('بدأت الرحلة','كل البنود الأساسية جاهزة. الله يحفظكم');
+  S.trip.nd=new Date().toDateString();save();
+  locate(true);
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-trip]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.trip;
+  if(a==='start'){missing().length?missingModal(true):doStart()}
+  if(a==='go-start')doStart();
+  if(a==='missing')missingModal(false);
+  if(a==='review'){close();f='pending';ess=true;view='gear';history.replaceState(null,'','#gear');render();scrollTo(0,0)}
+  if(a==='stop')modal(`<h3>إيقاف الرحلة؟</h3><p class="nt">يتوقف تتبّع الموقع ويُحفظ يوم البداية، ويمكنك الاستئناف لاحقاً. علامات الصح تبقى كما هي.</p><div class="row2"><button class="btn" data-close>إلغاء</button><button class="btn red" data-trip="dostop">نعم، أوقف</button></div>`);
+  if(a==='dostop'){S.trip.on=0;S.trip.end=Date.now();save();stopWatch();close();soft();toast('توقفت الرحلة')}
+  if(a==='resume'){S.trip.on=1;S.trip.end=null;save();soft();locate(true)}
+  if(a==='new')modal(`<h3>بدء رحلة جديدة؟</h3><p class="nt">يُمسح يوم البداية فقط، وعلامات الصح تبقى. لتصفيرها استخدم «إعادة ضبط» في كل تبويب.</p><div class="row2"><button class="btn" data-close>إلغاء</button><button class="btn red" data-trip="donew">نعم</button></div>`);
+  if(a==='donew'){S.trip=null;save();stopWatch();close();soft()}
+  if(a==='loc')locate(true);
+  if(a==='notif'){const r=await askNotif();soft();if(r==='granted')notify('تم تفعيل التنبيهات','سنذكّرك بما ينقصك أثناء الرحلة');else toast(r==='unsupported'?'التنبيهات غير متاحة هنا':'لم يُسمح بالتنبيهات')}
+  if(a==='go'){const ph=curPhase();if(!ph)return;location.hash='route';setTimeout(()=>{const s=$('sec-'+ph);if(s){s.open=true;closed.delete(ph);s.scrollIntoView({behavior:'smooth'})}},80)}
+});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.trip==='manual'){S.trip.manual=e.target.value||null;save();soft()}});
+function dailyCheck(){
+  if(!S.trip||!S.trip.on)return;const today=new Date().toDateString();if(S.trip.nd===today)return;
+  S.trip.nd=today;save();const m=missing(),ph=curPhase(),c=route.find(x=>x.id===ph);
+  notify(`اليوم ${tripDay()}: ${phName(ph)}`,(m.length?`ناقصك ${m.length} بنداً أساسياً. `:'')+`باقي ${c.items.filter(i=>!S.s[i.id]).length} بنود في هذه المرحلة`);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.trip&&S.trip.on){dailyCheck();soft()}});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+addEventListener('hashchange',()=>{route_();scrollTo(0,0)});
+route_();
+if(S.trip&&S.trip.on){dailyCheck();try{navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')locate(true)}).catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
